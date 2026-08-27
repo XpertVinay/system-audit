@@ -1,0 +1,11 @@
+version: '3.8'
+
+# ============================================================
+# SystemAudit — Unified Local / Staging Docker Orchestration
+# ============================================================
+# Merges infrastructure dependencies & application microservices
+# ============================================================
+
+include:
+  - path: ./docker-compose.deps.yml
+  - path: ./docker-compose.services.yml

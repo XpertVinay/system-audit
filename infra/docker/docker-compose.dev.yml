@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  auth-service:
+    command: node_modules/.bin/nest start --watch
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../../backend/services/auth-service/src:/app/backend/services/auth-service/src
+      - ../../backend/packages:/app/backend/packages
+
+  user-service:
+    command: node_modules/.bin/nest start --watch
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../../backend/services/user-service/src:/app/backend/services/user-service/src
+      - ../../backend/packages:/app/backend/packages
+
+  org-service:
+    command: node_modules/.bin/nest start --watch
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../../backend/services/org-service/src:/app/backend/services/org-service/src
+      - ../../backend/packages:/app/backend/packages
+
+  web:
+    command: pnpm --filter @systemaudit/web dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../../frontend/web/src:/app/frontend/web/src
+      - ../../frontend/web/public:/app/frontend/web/public

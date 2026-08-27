@@ -1,0 +1,41 @@
+# ============================================
+# Backend Package Git Ignore Rules
+# ============================================
+
+node_modules/
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+
+.env
+.env.local
+.env.*.local
+!.env.example
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+coverage/
+.nyc_output/
+test-results/
+
+prisma/*.db
+prisma/*.db-journal
+
+certs/
+*.pem
+*.p8
+*.key
+
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*

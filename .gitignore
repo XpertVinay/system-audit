@@ -1,0 +1,132 @@
+# ============================================
+# SystemAudit Monorepo — Git Ignore Rules
+# LAW IV: Zero hardcoded secrets, clean repo baseline.
+# ============================================
+
+# --------------------------------------------
+# Dependencies
+# --------------------------------------------
+node_modules/
+**/node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+
+# --------------------------------------------
+# Build, Compilation & Monorepo Caches
+# --------------------------------------------
+dist/
+**/dist/
+build/
+**/build/
+.next/
+**/.next/
+out/
+**/out/
+*.tsbuildinfo
+**/*.tsbuildinfo
+.turbo/
+**/.turbo/
+.swc/
+**/.swc/
+.cache/
+**/node_modules/.cache/
+
+# --------------------------------------------
+# Environment & Local Secrets
+# --------------------------------------------
+.env
+**/.env
+.env.local
+code_review_27_08_26.md
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+!.env.template
+
+# --------------------------------------------
+# OS Files & System Metadata
+# --------------------------------------------
+.DS_Store
+**/.DS_Store
+Thumbs.db
+Desktop.ini
+*$py.class
+
+# --------------------------------------------
+# IDE & Code Editor Files
+# --------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath/
+.fleet/
+.zed/
+
+# --------------------------------------------
+# Test Results & Code Coverage
+# --------------------------------------------
+coverage/
+**/coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+cypress/videos/
+cypress/screenshots/
+
+# --------------------------------------------
+# Database & Local Storage Files
+# --------------------------------------------
+*.sqlite
+*.sqlite-journal
+prisma/*.db
+prisma/*.db-journal
+
+# --------------------------------------------
+# Secrets, Certificates & Keys
+# --------------------------------------------
+certs/
+*.pem
+*.p8
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+secrets/
+
+# --------------------------------------------
+# Mobile Binaries & Temporary Scan Uploads (LAW I)
+# --------------------------------------------
+*.apk
+*.aab
+*.ipa
+uploads/
+temp/
+tmp/
+
+# --------------------------------------------
+# Logs & Event Streams
+# --------------------------------------------
+logs/
+**/logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+example-1/

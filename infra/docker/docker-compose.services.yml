@@ -1,0 +1,343 @@
+version: '3.8'
+
+services:
+  # ── Auth Service (NestJS Port 3001) ────────────
+  auth-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/auth-service/Dockerfile
+    container_name: systemaudit-auth-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNC: "false"
+      SERVICE_NAME: auth-service
+      SERVICE_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      JWT_ACCESS_TOKEN_EXPIRY: ${JWT_ACCESS_TOKEN_EXPIRY:-15m}
+      JWT_REFRESH_TOKEN_EXPIRY: ${JWT_REFRESH_TOKEN_EXPIRY:-7d}
+      JWT_ISSUER: ${JWT_ISSUER:-systemaudit.devlupsoft.com}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-systemaudit-api}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-your-google-client-id}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-your-google-client-secret}
+      GOOGLE_CALLBACK_URL: http://localhost/api/v1/auth/google/callback
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3001:3001'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3001/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── User Service (NestJS Port 3002) ────────────
+  user-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/user-service/Dockerfile
+    container_name: systemaudit-user-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNC: "false"
+      SERVICE_NAME: user-service
+      SERVICE_PORT: 3002
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3002:3002'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3002/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Organization Service (NestJS Port 3003) ───
+  org-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/org-service/Dockerfile
+    container_name: systemaudit-org-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNC: "false"
+      SERVICE_NAME: org-service
+      SERVICE_PORT: 3003
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3003:3003'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3003/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Project Service (NestJS Port 3004) ─────────
+  project-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/project-service/Dockerfile
+    container_name: systemaudit-project-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNC: "false"
+      SERVICE_NAME: project-service
+      SERVICE_PORT: 3004
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3004:3004'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3004/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── RBAC Service (NestJS Port 3005) ────────────
+  rbac-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/rbac-service/Dockerfile
+    container_name: systemaudit-rbac-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNC: "false"
+      SERVICE_NAME: rbac-service
+      SERVICE_PORT: 3005
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3005:3005'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3005/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Web Frontend (Next.js Port 3000) ───────────
+  web:
+    build:
+      context: ../../
+      dockerfile: frontend/web/Dockerfile
+    container_name: systemaudit-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:3001
+      USER_SERVICE_URL: http://user-service:3002
+      ORG_SERVICE_URL: http://org-service:3003
+      PROJECT_SERVICE_URL: http://project-service:3004
+      RBAC_SERVICE_URL: http://rbac-service:3005
+      NEXT_PUBLIC_API_URL: http://localhost
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      org-service:
+        condition: service_healthy
+      project-service:
+        condition: service_healthy
+      rbac-service:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3000/login']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Vulnerability Scanner Service (NestJS Port 3006) ──
+  vuln-scanner-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/vuln-scanner-service/Dockerfile
+    container_name: systemaudit-vuln-scanner-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SERVICE_NAME: vuln-scanner-service
+      SERVICE_PORT: 3006
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3006:3006'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3006/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── OWASP Audit Service (NestJS Port 3007) ───────
+  owasp-audit-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/owasp-audit-service/Dockerfile
+    container_name: systemaudit-owasp-audit-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SERVICE_NAME: owasp-audit-service
+      SERVICE_PORT: 3007
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3007:3007'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3007/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Dependency Scanner Service (NestJS Port 3008) ──
+  dep-scanner-service:
+    build:
+      context: ../../
+      dockerfile: backend/services/dep-scanner-service/Dockerfile
+    container_name: systemaudit-dep-scanner-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SERVICE_NAME: dep-scanner-service
+      SERVICE_PORT: 3008
+      DATABASE_URL: postgresql://${POSTGRES_USER:-systemaudit}:${POSTGRES_PASSWORD:-sa_dev_password_2026}@postgres:5432/${POSTGRES_DB:-systemaudit}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-sa_redis_dev_2026}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-random-string-minimum-32-chars-long}
+      CORS_ORIGIN: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '3008:3008'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3008/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Nginx Gateway & Reverse Proxy (Port 80) ────
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: systemaudit-nginx
+    restart: unless-stopped
+    ports:
+      - '80:80'
+    depends_on:
+      web:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      org-service:
+        condition: service_healthy
+      project-service:
+        condition: service_healthy
+      rbac-service:
+        condition: service_healthy
+      vuln-scanner-service:
+        condition: service_healthy
+      owasp-audit-service:
+        condition: service_healthy
+      dep-scanner-service:
+        condition: service_healthy
+    networks:
+      - systemaudit-network
+
+networks:
+  systemaudit-network:
+    name: systemaudit-network
+

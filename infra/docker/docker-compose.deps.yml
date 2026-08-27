@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # ── PostgreSQL Database ──────────────────────
+  postgres:
+    image: postgres:17-alpine
+    container_name: systemaudit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-systemaudit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sa_dev_password_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-systemaudit}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-systemaudit} -d ${POSTGRES_DB:-systemaudit}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── Redis Cache & Session Store ──────────────
+  redis:
+    image: redis:7-alpine
+    container_name: systemaudit-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:-sa_redis_dev_2026}
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', '${REDIS_PASSWORD:-sa_redis_dev_2026}', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+  # ── RabbitMQ Message Broker ──────────────────
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    container_name: systemaudit-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-systemaudit}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-sa_rabbitmq_dev}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST:-/systemaudit}
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - systemaudit-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  systemaudit-network:
+    name: systemaudit-network

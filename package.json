@@ -1,0 +1,29 @@
+{
+  "name": "systemaudit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SystemAudit — AI-Powered Security Audit Platform",
+  "license": "UNLICENSED",
+  "author": "DevlupSoft Technologies",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:auth": "turbo run dev --filter=@systemaudit/auth-service",
+    "dev:web": "turbo run dev --filter=@systemaudit/web",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0",
+    "prettier": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

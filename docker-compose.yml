@@ -1,0 +1,11 @@
+version: '3.8'
+
+# ============================================================
+# SystemAudit — Root Docker Compose Orchestrator Entrypoint
+# ============================================================
+# Delegates infrastructure & application configuration to /infra
+# ============================================================
+
+include:
+  - path: ./infra/docker/docker-compose.deps.yml
+  - path: ./infra/docker/docker-compose.services.yml

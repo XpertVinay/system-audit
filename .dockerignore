@@ -1,0 +1,30 @@
+# Node & Workspace
+node_modules
+.pnpm-store
+.turbo
+
+# Build artifacts
+dist
+build
+.next
+out
+*.tsbuildinfo
+
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs & Tests
+*.log
+coverage
+.nyc_output
